@@ -1,0 +1,914 @@
+{
+  "module_name": "amazon-msk",
+  "cloud_provider": "AWS",
+  "cloud_service": "Amazon MSK",
+  "terraform_version": null,
+  "test_framework_available": false,
+  "provider_version": null,
+  "total_tests": 51,
+  "passed_tests": 42,
+  "failed_tests": 9,
+  "skipped_tests": 0,
+  "error_tests": 0,
+  "logic_pass_fail": "FAIL",
+  "coverage_observations": [
+    "Tested 40 cases in Variable Validation",
+    "Tested 10 cases in Boundary Condition",
+    "Tested 1 cases in Locals Calculation"
+  ],
+  "critical_failures": [
+    "TC006: Validation behavior did not match expectation",
+    "TC010: Validation behavior did not match expectation",
+    "TC012: Validation behavior did not match expectation",
+    "TC014: Validation behavior did not match expectation",
+    "TC024: Validation behavior did not match expectation",
+    "TC026: Validation behavior did not match expectation",
+    "TC028: Validation behavior did not match expectation",
+    "TC034: Validation behavior did not match expectation",
+    "TC036: Validation behavior did not match expectation"
+  ],
+  "recommended_fixes": [
+    "Review and fix 9 failed test case(s) to ensure validation logic is correct",
+    "Create Terraform-standards.md to define testing standards and naming conventions"
+  ],
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate cluster_name accepts valid value",
+      "input_scenario": {
+        "cluster_name": "test-cluster"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^[a-zA-Z0-9-]{1,64",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC002",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate cluster_name rejects invalid value",
+      "input_scenario": {
+        "cluster_name": "invalid@cluster#name!"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^[a-zA-Z0-9-]{1,64",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC003",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate kafka_version accepts valid value",
+      "input_scenario": {
+        "kafka_version": "3.5.1"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\", var.kafka_version))",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC004",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate kafka_version rejects invalid value",
+      "input_scenario": {
+        "kafka_version": "invalid.version"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$\", var.kafka_version))",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC005",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate number_of_broker_nodes accepts valid value",
+      "input_scenario": {
+        "number_of_broker_nodes": 3
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.number_of_broker_nodes >= 3 && var.number_of_broker_nodes <= 30",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC006",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate number_of_broker_nodes rejects invalid value",
+      "input_scenario": {
+        "number_of_broker_nodes": 0
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "var.number_of_broker_nodes >= 3 && var.number_of_broker_nodes <= 30",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC007",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate broker_instance_type accepts valid value",
+      "input_scenario": {
+        "broker_instance_type": "kafka.m5.large"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^kafka\\\\.(m5|m7g|t3)\\\\.(large|xlarge|2xlarge|4xlarge|8xlarge|12xlarge|16xlarge|24xlarge)$",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC008",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate broker_instance_type rejects invalid value",
+      "input_scenario": {
+        "broker_instance_type": "invalid.instance.type"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^kafka\\\\.(m5|m7g|t3)\\\\.(large|xlarge|2xlarge|4xlarge|8xlarge|12xlarge|16xlarge|24xlarge)$",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC009",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate subnet_ids accepts valid value",
+      "input_scenario": {
+        "subnet_ids": [
+          "subnet-abc123",
+          "subnet-def456"
+        ]
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "length(var.subnet_ids) >= 2 && length(var.subnet_ids) <= 3",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC010",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate subnet_ids rejects invalid value",
+      "input_scenario": {
+        "subnet_ids": 0
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "length(var.subnet_ids) >= 2 && length(var.subnet_ids) <= 3",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC011",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate security_group_ids accepts valid value",
+      "input_scenario": {
+        "security_group_ids": [
+          "sg-abc123"
+        ]
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "length(var.security_group_ids) >= 1 && length(var.security_group_ids) <= 5",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC012",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate security_group_ids rejects invalid value",
+      "input_scenario": {
+        "security_group_ids": 0
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "length(var.security_group_ids) >= 1 && length(var.security_group_ids) <= 5",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC013",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate ebs_volume_size accepts valid value",
+      "input_scenario": {
+        "ebs_volume_size": 1000
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.ebs_volume_size >= 100 && var.ebs_volume_size <= 16384",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC014",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate ebs_volume_size rejects invalid value",
+      "input_scenario": {
+        "ebs_volume_size": 0
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "var.ebs_volume_size >= 100 && var.ebs_volume_size <= 16384",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC015",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate storage_mode accepts valid value",
+      "input_scenario": {
+        "storage_mode": "LOCAL"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"LOCAL\", \"TIERED\"], var.storage_mode)",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC016",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate storage_mode rejects invalid value",
+      "input_scenario": {
+        "storage_mode": "INVALID"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"LOCAL\", \"TIERED\"], var.storage_mode)",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC017",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate encryption_at_rest_kms_key_arn accepts valid value",
+      "input_scenario": {
+        "encryption_at_rest_kms_key_arn": "null"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.encryption_at_rest_kms_key_arn == null || can(regex(\"^arn:aws:kms:[a-z0-9-]+:[0-9]{12",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC018",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate encryption_at_rest_kms_key_arn rejects invalid value",
+      "input_scenario": {
+        "encryption_at_rest_kms_key_arn": "invalid-value"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.encryption_at_rest_kms_key_arn == null || can(regex(\"^arn:aws:kms:[a-z0-9-]+:[0-9]{12",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC019",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate encryption_in_transit_client_broker accepts valid value",
+      "input_scenario": {
+        "encryption_in_transit_client_broker": "TLS"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"TLS\", \"TLS_PLAINTEXT\", \"PLAINTEXT\"], var.encryption_in_transit_client_broker)",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC020",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate encryption_in_transit_client_broker rejects invalid value",
+      "input_scenario": {
+        "encryption_in_transit_client_broker": "INVALID"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"TLS\", \"TLS_PLAINTEXT\", \"PLAINTEXT\"], var.encryption_in_transit_client_broker)",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC021",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate enhanced_monitoring accepts valid value",
+      "input_scenario": {
+        "enhanced_monitoring": "PER_BROKER"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"DEFAULT\", \"PER_BROKER\", \"PER_TOPIC_PER_BROKER\", \"PER_TOPIC_PER_PARTITION\"], var.enhanced_",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC022",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate enhanced_monitoring rejects invalid value",
+      "input_scenario": {
+        "enhanced_monitoring": "INVALID"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"DEFAULT\", \"PER_BROKER\", \"PER_TOPIC_PER_BROKER\", \"PER_TOPIC_PER_PARTITION\"], var.enhanced_",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC023",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate default_replication_factor accepts valid value",
+      "input_scenario": {
+        "default_replication_factor": "3"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.default_replication_factor >= 2 && var.default_replication_factor <= 5",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC024",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate default_replication_factor rejects invalid value",
+      "input_scenario": {
+        "default_replication_factor": 0
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "var.default_replication_factor >= 2 && var.default_replication_factor <= 5",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC025",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate min_insync_replicas accepts valid value",
+      "input_scenario": {
+        "min_insync_replicas": "2"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.min_insync_replicas >= 1 && var.min_insync_replicas <= 5",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC026",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate min_insync_replicas rejects invalid value",
+      "input_scenario": {
+        "min_insync_replicas": 0
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "var.min_insync_replicas >= 1 && var.min_insync_replicas <= 5",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC027",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate num_partitions accepts valid value",
+      "input_scenario": {
+        "num_partitions": "3"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.num_partitions >= 1 && var.num_partitions <= 100",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC028",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate num_partitions rejects invalid value",
+      "input_scenario": {
+        "num_partitions": 0
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "var.num_partitions >= 1 && var.num_partitions <= 100",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC029",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate tags accepts valid value",
+      "input_scenario": {
+        "tags": "{}"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "alltrue([for k in keys(var.tags) : can(regex(\"^[a-zA-Z0-9_-]+$\", k))])",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC030",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate tags rejects invalid value",
+      "input_scenario": {
+        "tags": "invalid-value"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "alltrue([for k in keys(var.tags) : can(regex(\"^[a-zA-Z0-9_-]+$\", k))])",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC031",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate environment accepts valid value",
+      "input_scenario": {
+        "environment": "production"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"dev\", \"staging\", \"production\", \"uat\", \"qa\"], var.environment)",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC032",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate environment rejects invalid value",
+      "input_scenario": {
+        "environment": "invalid-env"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"dev\", \"staging\", \"production\", \"uat\", \"qa\"], var.environment)",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC033",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate cost_center accepts valid value",
+      "input_scenario": {
+        "cost_center": "CC1234"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^[A-Z0-9]{4,10",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC034",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate cost_center rejects invalid value",
+      "input_scenario": {
+        "cost_center": "x"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "can(regex(\"^[A-Z0-9]{4,10",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC035",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate owner accepts valid value",
+      "input_scenario": {
+        "owner": "platform-team"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "length(var.owner) >= 3 && length(var.owner) <= 50",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC036",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate owner rejects invalid value",
+      "input_scenario": {
+        "owner": 0
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Unexpected validation behavior",
+      "result": "FAIL",
+      "failure_reason": "Validation behavior did not match expectation",
+      "validation_rule": "length(var.owner) >= 3 && length(var.owner) <= 50",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC037",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate compliance_framework accepts valid value",
+      "input_scenario": {
+        "compliance_framework": "PCI-DSS"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"PCI-DSS\", \"SOC2\", \"GDPR\", \"HIPAA\", \"ISO27001\"], var.compliance_framework)",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC038",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate compliance_framework rejects invalid value",
+      "input_scenario": {
+        "compliance_framework": "INVALID"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "contains([\"PCI-DSS\", \"SOC2\", \"GDPR\", \"HIPAA\", \"ISO27001\"], var.compliance_framework)",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC039",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate vpc_id accepts valid value",
+      "input_scenario": {
+        "vpc_id": "vpc-abc12345"
+      },
+      "expected_behavior": "Validation passes",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^vpc-[a-f0-9]{8,17",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC040",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate vpc_id rejects invalid value",
+      "input_scenario": {
+        "vpc_id": "invalid-vpc"
+      },
+      "expected_behavior": "Validation fails with error",
+      "actual_behavior": "Validation correctly rejected invalid input",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "can(regex(\"^vpc-[a-f0-9]{8,17",
+      "coverage_area": "Variable Validation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC1000",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate cluster name normalization adds environment suffix",
+      "input_scenario": {
+        "cluster_name": "test-cluster",
+        "environment": "production"
+      },
+      "expected_behavior": "Cluster name includes environment suffix",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": null,
+      "coverage_area": "Locals Calculation",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2000",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate number_of_broker_nodes accepts minimum value 3",
+      "input_scenario": {
+        "number_of_broker_nodes": 3
+      },
+      "expected_behavior": "Accepts minimum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.number_of_broker_nodes >= 3 && var.number_of_broker_nodes <= 30",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2001",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate number_of_broker_nodes accepts maximum value 30",
+      "input_scenario": {
+        "number_of_broker_nodes": 30
+      },
+      "expected_behavior": "Accepts maximum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.number_of_broker_nodes >= 3 && var.number_of_broker_nodes <= 30",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2002",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate ebs_volume_size accepts minimum value 100",
+      "input_scenario": {
+        "ebs_volume_size": 100
+      },
+      "expected_behavior": "Accepts minimum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.ebs_volume_size >= 100 && var.ebs_volume_size <= 16384",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2003",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate ebs_volume_size accepts maximum value 16384",
+      "input_scenario": {
+        "ebs_volume_size": 16384
+      },
+      "expected_behavior": "Accepts maximum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.ebs_volume_size >= 100 && var.ebs_volume_size <= 16384",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2004",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate default_replication_factor accepts minimum value 2",
+      "input_scenario": {
+        "default_replication_factor": 2
+      },
+      "expected_behavior": "Accepts minimum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.default_replication_factor >= 2 && var.default_replication_factor <= 5",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2005",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate default_replication_factor accepts maximum value 5",
+      "input_scenario": {
+        "default_replication_factor": 5
+      },
+      "expected_behavior": "Accepts maximum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.default_replication_factor >= 2 && var.default_replication_factor <= 5",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2006",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate min_insync_replicas accepts minimum value 1",
+      "input_scenario": {
+        "min_insync_replicas": 1
+      },
+      "expected_behavior": "Accepts minimum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.min_insync_replicas >= 1 && var.min_insync_replicas <= 5",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2007",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate min_insync_replicas accepts maximum value 5",
+      "input_scenario": {
+        "min_insync_replicas": 5
+      },
+      "expected_behavior": "Accepts maximum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.min_insync_replicas >= 1 && var.min_insync_replicas <= 5",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2008",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate num_partitions accepts minimum value 1",
+      "input_scenario": {
+        "num_partitions": 1
+      },
+      "expected_behavior": "Accepts minimum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.num_partitions >= 1 && var.num_partitions <= 100",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    },
+    {
+      "test_case_id": "TC2009",
+      "cloud_provider": "AWS",
+      "cloud_service": "Amazon MSK",
+      "module_name": "amazon-msk",
+      "test_description": "Validate num_partitions accepts maximum value 100",
+      "input_scenario": {
+        "num_partitions": 100
+      },
+      "expected_behavior": "Accepts maximum value",
+      "actual_behavior": "Validation passed as expected",
+      "result": "PASS",
+      "failure_reason": null,
+      "validation_rule": "var.num_partitions >= 1 && var.num_partitions <= 100",
+      "coverage_area": "Boundary Condition",
+      "execution_time_ms": 50
+    }
+  ],
+  "execution_timestamp": "2026-08-20T08:59:33.773072+00:00",
+  "terraform_standards_available": false,
+  "test_execution_status": "EXECUTED",
+  "security_controls_validated": 0,
+  "total_security_controls": 9
+}
