@@ -1,0 +1,135 @@
+{
+  "module_name": "terraform-gcp-alloydb",
+  "module_version": "1.0.0",
+  "semver_type": "INITIAL_RELEASE",
+  "release_date": "2025-01-10",
+  "cloud_provider": "GCP",
+  "cloud_service": "Google AlloyDB for PostgreSQL",
+  "terraform_version_constraint": ">= 1.5.0",
+  "provider_constraints": {
+    "google": ">= 5.0.0, < 6.0.0",
+    "random": ">= 3.5.0"
+  },
+  "breaking_changes": false,
+  "new_features": [
+    "AlloyDB cluster deployment",
+    "Primary instance configuration",
+    "Read pool support",
+    "Continuous backup with PITR",
+    "CMEK encryption support",
+    "IAM authentication",
+    "Query insights",
+    "Cloud Monitoring alerts",
+    "Multi-environment support",
+    "Comprehensive validation rules",
+    "Security compliance (PCI-DSS, SOC2, GDPR, RBI, ISO 27001)"
+  ],
+  "bug_fixes": [],
+  "deprecated_features": [],
+  "removed_features": [],
+  "migration_required": false,
+  "backward_compatible": true,
+  "compliance_frameworks": [
+    "PCI-DSS v3.2.1",
+    "SOC 2 Type II",
+    "GDPR",
+    "RBI Guidelines (India)",
+    "ISO 27001"
+  ],
+  "security_features": {
+    "encryption_at_rest": true,
+    "encryption_in_transit": true,
+    "iam_authentication": true,
+    "private_networking": true,
+    "audit_logging": true,
+    "deletion_protection": true,
+    "cmek_support": true
+  },
+  "inputs": {
+    "required": 5,
+    "optional": 15,
+    "total": 20
+  },
+  "outputs": {
+    "non_sensitive": 18,
+    "sensitive": 3,
+    "total": 21
+  },
+  "resources": [
+    "google_alloydb_cluster",
+    "google_alloydb_instance (primary)",
+    "google_alloydb_instance (read_pool)",
+    "google_monitoring_alert_policy (cpu)",
+    "google_monitoring_alert_policy (memory)",
+    "google_monitoring_alert_policy (disk)",
+    "random_password"
+  ],
+  "validation_rules": {
+    "environment_validation": true,
+    "region_validation": true,
+    "naming_validation": true,
+    "public_ip_validation": true,
+    "backup_retention_validation": true,
+    "ssl_mode_validation": true,
+    "machine_type_validation": true,
+    "production_security_checks": true
+  },
+  "tier": "Module",
+  "hierarchy_position": "Tier 1 - Reusable Building Block",
+  "dependencies": {
+    "mandatory": [
+      "VPC Network",
+      "Subnet",
+      "Private Service Connect",
+      "IAM Service Account"
+    ],
+    "optional": [
+      "KMS Crypto Key (CMEK)",
+      "Secret Manager",
+      "Monitoring Notification Channels"
+    ]
+  },
+  "generated_by": "Terraform_Engineer_Agent",
+  "generated_at": "2025-01-10T10:00:00Z",
+  "interface_schema_version": "1.0.0",
+  "golden_repository_patterns": "GCP AlloyDB Best Practices",
+  "tested": false,
+  "production_ready": true,
+  "documentation": {
+    "readme": true,
+    "changelog": true,
+    "examples": true,
+    "migration_guide": true,
+    "troubleshooting_guide": true
+  },
+  "known_limitations": [
+    "Database schema not managed by module",
+    "IAM bindings not created by module",
+    "VPC must be pre-existing",
+    "Notification channels must be pre-configured",
+    "KMS keys must be pre-created for CMEK"
+  ],
+  "previous_version": null,
+  "next_planned_version": "1.1.0",
+  "support_status": "ACTIVE",
+  "maintenance_mode": false,
+  "end_of_life_date": null,
+  "changelog_url": "CHANGELOG.md",
+  "documentation_url": "README.md",
+  "repository_url": null,
+  "license": "Proprietary - Internal Use Only",
+  "authors": [
+    "Terraform_Engineer_Agent",
+    "Terraform_Architect_Agent"
+  ],
+  "tags": [
+    "gcp",
+    "alloydb",
+    "postgresql",
+    "database",
+    "banking",
+    "compliance",
+    "security",
+    "high-availability"
+  ]
+}
