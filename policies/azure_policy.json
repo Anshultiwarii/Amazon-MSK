@@ -1,0 +1,95 @@
+{
+  "cloud_provider": "azure",
+  "policy_version": "1.0.0",
+  "description": "Azure-specific Terraform review policies",
+  "required_metadata": [
+    "cost_center",
+    "business_unit",
+    "environment",
+    "owner",
+    "application",
+    "project",
+    "managed_by"
+  ],
+  "metadata_mechanism": "tags",
+  "naming_conventions": {
+    "terraform_identifiers": "lowercase_with_underscores",
+    "resource_names": {
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "max_length": 63,
+      "required_components": [
+        "environment",
+        "application",
+        "service"
+      ]
+    },
+    "resource_group_required": true
+  },
+  "security_policies": {
+    "encryption_required": true,
+    "public_access_prohibited": true,
+    "diagnostic_logging_required": true,
+    "backup_required": true,
+    "private_networking_preferred": true,
+    "network_security_groups_required": true
+  },
+  "approved_regions": [
+    "eastus",
+    "eastus2",
+    "westus2",
+    "westeurope",
+    "northeurope"
+  ],
+  "service_specific_policies": {
+    "postgresql_flexible_server": {
+      "encryption_required": true,
+      "geo_redundant_backup_enabled": true,
+      "backup_retention_days_min": 7,
+      "public_network_access_enabled": false,
+      "ssl_enforcement_enabled": true
+    },
+    "redis_cache": {
+      "minimum_tls_version": "1.2",
+      "public_network_access_enabled": false,
+      "redis_configuration_required": true
+    },
+    "kubernetes_cluster": {
+      "private_cluster_enabled": true,
+      "network_policy_required": true,
+      "rbac_enabled": true,
+      "azure_policy_enabled": true,
+      "oms_agent_enabled": true
+    },
+    "virtual_network": {
+      "ddos_protection_plan_required": false,
+      "network_security_group_required": true
+    },
+    "storage_account": {
+      "encryption_required": true,
+      "https_only": true,
+      "minimum_tls_version": "TLS1_2",
+      "public_network_access_enabled": false,
+      "blob_versioning_enabled": true
+    },
+    "virtual_machine": {
+      "encryption_at_host_enabled": true,
+      "managed_disk_encryption_required": true,
+      "boot_diagnostics_enabled": true
+    }
+  },
+  "gating_thresholds": {
+    "CRITICAL": "FAIL",
+    "HIGH": "FAIL",
+    "MEDIUM": "WARNING",
+    "LOW": "PASS",
+    "INFO": "PASS"
+  },
+  "tflint_rules": {
+    "enabled": true,
+    "azurerm_ruleset": true
+  },
+  "tfsec_rules": {
+    "enabled": true,
+    "minimum_severity": "MEDIUM"
+  }
+}

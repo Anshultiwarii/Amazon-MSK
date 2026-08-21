@@ -1,0 +1,48 @@
+{
+  "certificate_id": "999d5338-4748-4337-aa49-994dbe8dd951",
+  "timestamp": "2026-08-21T07:45:04.826185Z",
+  "cloud_provider": "GCP",
+  "cloud_service": "Cloud Spanner",
+  "environment": "DEV",
+  "terraform_version": "1.5.0",
+  "policy_engine": "OPA",
+  "policy_engine_version": "0.58.0",
+  "policy_bundle": "GCP-SPANNER-BANKING",
+  "policy_bundle_version": "1.0.0",
+  "overall_status": "FAIL",
+  "hard_mandate_status": "PASS",
+  "violations": [
+    {
+      "violation_id": "VIOL-ENC-google_spanner_database.example",
+      "policy_id": "SEC-GCP-SPANNER-ENC-001",
+      "policy_name": "Cloud Spanner CMEK Encryption Required",
+      "policy_version": "1.0.0",
+      "cloud_provider": "GCP",
+      "cloud_service": "Cloud Spanner",
+      "resource_address": "google_spanner_database.example",
+      "resource_type": "google_spanner_database",
+      "attribute": "encryption_config",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "reason": "Cloud Spanner database must use Customer-Managed Encryption Keys (CMEK) for encryption at rest. No encryption_config block found.",
+      "remediation": "Add encryption_config block with kms_key_name pointing to a valid Cloud KMS key. Example: encryption_config { kms_key_name = 'projects/PROJECT/locations/LOCATION/keyRings/RING/cryptoKeys/KEY' }",
+      "blocking": false,
+      "environment_override": "DEV: ADVISORY, PROD: BLOCKING"
+    }
+  ],
+  "evaluated_resources": 2,
+  "passed_policies": 5,
+  "failed_policies": 1,
+  "blocked_policies": 0,
+  "remediation_guidance": "REMEDIATION SUMMARY\n================================================================================\n\nHIGH Issues (1):\n  - Cloud Spanner CMEK Encryption Required: Cloud Spanner database must use Customer-Managed Encryption Keys (CMEK) for encryption at rest. No encryption_config block found.\n\nPlease review individual violation details for specific remediation steps.",
+  "audit_metadata": {
+    "plan_hash": "285b1af759fa849a9310e3afb016eb2266ae6a7a2cd1a4e139de5ed60d59e115",
+    "plan_path": "/app/temp/p41117a10-a572-43dc-87eb-2f5ddfb8d668/b8671b3e-5ca9-4913-8fe6-95f341fec235/d082d226-5d2b-4bf4-b575-21c2de041cee/src/terraform_plan_spanner.json",
+    "policy_path": "/app/temp/p41117a10-a572-43dc-87eb-2f5ddfb8d668/b8671b3e-5ca9-4913-8fe6-95f341fec235/d082d226-5d2b-4bf4-b575-21c2de041cee/src/policies/gcp_spanner_policies.rego",
+    "evaluation_timestamp": "2026-08-21T07:45:04.826229Z",
+    "evaluator": "Security_Architect_Agent",
+    "evaluator_version": "1.0.0"
+  },
+  "human_review_required": true,
+  "production_gate_decision": "ADVISORY - Violations detected but non-blocking for DEV environment. Must be resolved before PROD."
+}

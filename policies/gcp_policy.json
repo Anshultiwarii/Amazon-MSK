@@ -1,0 +1,111 @@
+{
+  "cloud_provider": "gcp",
+  "policy_version": "1.0.0",
+  "description": "GCP-specific Terraform review policies",
+  "required_metadata": [
+    "cost_center",
+    "business_unit",
+    "environment",
+    "owner",
+    "application",
+    "project",
+    "managed_by"
+  ],
+  "metadata_mechanism": "labels",
+  "naming_conventions": {
+    "terraform_identifiers": "lowercase_with_underscores",
+    "resource_names": {
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "max_length": 63,
+      "required_components": [
+        "environment",
+        "application",
+        "service"
+      ]
+    },
+    "label_format": {
+      "pattern": "^[a-z][a-z0-9_-]*$",
+      "max_key_length": 63,
+      "max_value_length": 63
+    }
+  },
+  "security_policies": {
+    "encryption_required": true,
+    "public_access_prohibited": true,
+    "logging_required": true,
+    "backup_required": true,
+    "private_networking_preferred": true,
+    "vpc_required": true
+  },
+  "approved_regions": [
+    "us-central1",
+    "us-east1",
+    "us-west1",
+    "europe-west1",
+    "europe-west2"
+  ],
+  "approved_projects": [],
+  "service_specific_policies": {
+    "sql_database_instance": {
+      "encryption_required": true,
+      "backup_enabled": true,
+      "backup_retention_days_min": 7,
+      "public_ip_prohibited": true,
+      "ssl_required": true,
+      "binary_log_enabled": true,
+      "point_in_time_recovery_enabled": true
+    },
+    "alloydb_cluster": {
+      "encryption_required": true,
+      "automated_backup_policy_required": true,
+      "continuous_backup_enabled": true
+    },
+    "redis_instance": {
+      "auth_enabled": true,
+      "transit_encryption_mode": "SERVER_AUTHENTICATION",
+      "tier": "STANDARD_HA"
+    },
+    "container_cluster": {
+      "private_cluster_config_required": true,
+      "master_authorized_networks_config_required": true,
+      "network_policy_enabled": true,
+      "pod_security_policy_enabled": true,
+      "workload_identity_enabled": true,
+      "binary_authorization_enabled": true,
+      "logging_service_required": true,
+      "monitoring_service_required": true
+    },
+    "compute_instance": {
+      "encryption_required": true,
+      "shielded_instance_config_required": true,
+      "service_account_required": true,
+      "metadata_startup_script_prohibited": true
+    },
+    "storage_bucket": {
+      "encryption_required": true,
+      "versioning_enabled": true,
+      "uniform_bucket_level_access": true,
+      "public_access_prevention": "enforced",
+      "logging_enabled": true
+    },
+    "compute_network": {
+      "auto_create_subnetworks": false,
+      "routing_mode": "REGIONAL"
+    }
+  },
+  "gating_thresholds": {
+    "CRITICAL": "FAIL",
+    "HIGH": "FAIL",
+    "MEDIUM": "WARNING",
+    "LOW": "PASS",
+    "INFO": "PASS"
+  },
+  "tflint_rules": {
+    "enabled": true,
+    "google_ruleset": true
+  },
+  "tfsec_rules": {
+    "enabled": true,
+    "minimum_severity": "MEDIUM"
+  }
+}

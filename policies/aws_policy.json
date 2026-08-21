@@ -1,0 +1,94 @@
+{
+  "cloud_provider": "aws",
+  "policy_version": "1.0.0",
+  "description": "AWS-specific Terraform review policies",
+  "required_metadata": [
+    "cost_center",
+    "business_unit",
+    "environment",
+    "owner",
+    "application",
+    "project",
+    "managed_by"
+  ],
+  "metadata_mechanism": "tags",
+  "naming_conventions": {
+    "terraform_identifiers": "lowercase_with_underscores",
+    "resource_names": {
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "max_length": 63,
+      "required_components": [
+        "environment",
+        "application",
+        "service"
+      ]
+    }
+  },
+  "security_policies": {
+    "encryption_required": true,
+    "public_access_prohibited": true,
+    "logging_required": true,
+    "backup_required": true,
+    "private_networking_preferred": true
+  },
+  "approved_regions": [
+    "us-east-1",
+    "us-west-2",
+    "eu-west-1",
+    "eu-central-1"
+  ],
+  "service_specific_policies": {
+    "elasticache": {
+      "encryption_at_rest_required": true,
+      "encryption_in_transit_required": true,
+      "automatic_failover_enabled": true,
+      "multi_az_enabled": true,
+      "snapshot_retention_limit_min": 7
+    },
+    "rds": {
+      "encryption_required": true,
+      "multi_az_required": true,
+      "backup_retention_period_min": 7,
+      "deletion_protection_required": true,
+      "publicly_accessible": false
+    },
+    "msk": {
+      "encryption_in_transit_required": true,
+      "encryption_at_rest_required": true,
+      "enhanced_monitoring_required": true,
+      "logging_required": true
+    },
+    "eks": {
+      "endpoint_private_access": true,
+      "endpoint_public_access": false,
+      "encryption_config_required": true,
+      "logging_enabled": true
+    },
+    "s3": {
+      "encryption_required": true,
+      "versioning_enabled": true,
+      "public_access_block_required": true,
+      "logging_enabled": true
+    },
+    "ec2": {
+      "encryption_required": true,
+      "monitoring_enabled": true,
+      "imdsv2_required": true
+    }
+  },
+  "gating_thresholds": {
+    "CRITICAL": "FAIL",
+    "HIGH": "FAIL",
+    "MEDIUM": "WARNING",
+    "LOW": "PASS",
+    "INFO": "PASS"
+  },
+  "tflint_rules": {
+    "enabled": true,
+    "aws_ruleset": true
+  },
+  "tfsec_rules": {
+    "enabled": true,
+    "minimum_severity": "MEDIUM"
+  }
+}

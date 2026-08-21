@@ -1,0 +1,196 @@
+{
+  "format_version": "1.1",
+  "terraform_version": "1.5.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "google_spanner_instance.example",
+          "mode": "managed",
+          "type": "google_spanner_instance",
+          "name": "example",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "schema_version": 0,
+          "values": {
+            "config": "regional-us-central1",
+            "display_name": "Example Spanner Instance",
+            "labels": {
+              "environment": "dev",
+              "cost_center": "engineering",
+              "business_unit": "platform",
+              "owner": "platform-team",
+              "application": "banking-core",
+              "data_classification": "confidential"
+            },
+            "name": "example-spanner-instance",
+            "num_nodes": 1,
+            "project": "banking-project-dev",
+            "force_destroy": false
+          },
+          "sensitive_values": {
+            "labels": {}
+          }
+        },
+        {
+          "address": "google_spanner_database.example",
+          "mode": "managed",
+          "type": "google_spanner_database",
+          "name": "example",
+          "provider_name": "registry.terraform.io/hashicorp/google",
+          "schema_version": 0,
+          "values": {
+            "instance": "example-spanner-instance",
+            "name": "example-database",
+            "project": "banking-project-dev",
+            "ddl": [
+              "CREATE TABLE Users (UserId INT64 NOT NULL, UserName STRING(1024)) PRIMARY KEY (UserId)"
+            ],
+            "deletion_protection": true,
+            "version_retention_period": "7d",
+            "enable_drop_protection": true
+          },
+          "sensitive_values": {
+            "ddl": [
+              false
+            ],
+            "encryption_config": []
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "google_spanner_instance.example",
+      "mode": "managed",
+      "type": "google_spanner_instance",
+      "name": "example",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "config": "regional-us-central1",
+          "display_name": "Example Spanner Instance",
+          "labels": {
+            "environment": "dev",
+            "cost_center": "engineering",
+            "business_unit": "platform",
+            "owner": "platform-team",
+            "application": "banking-core",
+            "data_classification": "confidential"
+          },
+          "name": "example-spanner-instance",
+          "num_nodes": 1,
+          "project": "banking-project-dev",
+          "force_destroy": false
+        },
+        "after_unknown": {
+          "id": true,
+          "state": true,
+          "labels": {}
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "labels": {}
+        }
+      }
+    },
+    {
+      "address": "google_spanner_database.example",
+      "mode": "managed",
+      "type": "google_spanner_database",
+      "name": "example",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "instance": "example-spanner-instance",
+          "name": "example-database",
+          "project": "banking-project-dev",
+          "ddl": [
+            "CREATE TABLE Users (UserId INT64 NOT NULL, UserName STRING(1024)) PRIMARY KEY (UserId)"
+          ],
+          "deletion_protection": true,
+          "version_retention_period": "7d",
+          "enable_drop_protection": true
+        },
+        "after_unknown": {
+          "id": true,
+          "state": true,
+          "ddl": [
+            false
+          ],
+          "encryption_config": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "ddl": [
+            false
+          ],
+          "encryption_config": []
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "google": {
+        "name": "google",
+        "version_constraint": "~> 4.0"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "google_spanner_instance.example",
+          "mode": "managed",
+          "type": "google_spanner_instance",
+          "name": "example",
+          "provider_config_key": "google",
+          "expressions": {
+            "config": {
+              "constant_value": "regional-us-central1"
+            },
+            "display_name": {
+              "constant_value": "Example Spanner Instance"
+            },
+            "name": {
+              "constant_value": "example-spanner-instance"
+            },
+            "num_nodes": {
+              "constant_value": 1
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "google_spanner_database.example",
+          "mode": "managed",
+          "type": "google_spanner_database",
+          "name": "example",
+          "provider_config_key": "google",
+          "expressions": {
+            "instance": {
+              "references": [
+                "google_spanner_instance.example.name"
+              ]
+            },
+            "name": {
+              "constant_value": "example-database"
+            },
+            "deletion_protection": {
+              "constant_value": true
+            }
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  }
+}
